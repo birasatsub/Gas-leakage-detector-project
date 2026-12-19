@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1224">
+  <title>Gas Leakage Detection System | Team 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="presentation" id="presentation">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">T3</span><span>NEXTGEN STEM <small>SCIENCE PROJECTS</small></span></div>
+      <div class="top-meta">REVA UNIVERSITY × NIST FOUNDATION</div>
+    </header>
+
+    <section class="slides" aria-live="polite">
+      <article class="slide active title-slide" data-title="Gas Leakage Detector" data-section="Introduction">
+        <div class="eyebrow"><span class="pulse"></span> TEAM 3 · PROJECT PRESENTATION</div>
+        <h1>Gas Leakage<br><em>Detection System</em></h1>
+        <p class="lead">An Arduino-based early-warning model for detecting LPG vapour and activating local alerts.</p>
+        <div class="title-tags"><span>MQ-6 GAS SENSOR</span><span>ARDUINO UNO</span><span>5V MODEL</span></div>
+        <div class="hero-graphic" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="sensor-chip"><span>MQ-6</span><b>GAS</b><i></i></div>
+          <div class="signal signal-a"></div><div class="signal signal-b"></div>
+          <div class="graphic-label label-top">SENSE</div><div class="graphic-label label-bottom">DETECT · ALERT</div>
+        </div>
+        <div class="slide-footer"><span>TEAM 3 · NIST</span><span>01 / 12</span></div>
+      </article>
+
+      <article class="slide" data-title="The Problem" data-section="Introduction">
+        <div class="section-kicker">01 / INTRODUCTION</div>
+        <h2>The problem is <em>invisible.</em></h2>
+        <div class="split">
+          <div>
+            <p class="lead">An LPG leak in a kitchen may go unnoticed because the escaping gas is not always immediately obvious.</p>
+            <ul class="clean-list">
+              <li><b>Risk:</b> gas can accumulate in an enclosed space.</li>
+              <li><b>Need:</b> an early warning that does not depend only on a person noticing the leak.</li>
+              <li><b>Our response:</b> sense gas vapour and activate an audible and visual alert.</li>
+            </ul>
+          </div>
+          <div class="problem-card">
+            <div class="warning-icon">!</div>
+            <div class="problem-card-title">THE CORE IDEA</div>
+            <p>Detect a change in gas-sensor output, compare it with a calibrated threshold, then alert.</p>
+            <div class="mini-flow"><span>GAS</span><b>→</b><span>SENSOR</span><b>→</b><span>ALARM</span></div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>INTRODUCTION</span><span>02 / 12</span></div>
+      </article>
+
+      <article class="slide" data-title="Our Solution" data-section="Introduction">
+        <div class="section-kicker">01 / INTRODUCTION</div>
+        <h2>A simple <em>early-warning model.</em></h2>
+        <p class="lead">The system follows three stages: Sense → Decide → Act.</p>
+        <div class="process">
+          <div class="process-card"><div class="step-no">01</div><div class="process-icon">◉</div><h3>SENSE</h3><p>MQ-6 module detects LPG-related gas vapour and provides an analogue signal.</p><span class="chip">INPUT · A0</span></div>
+          <div class="process-arrow">→</div>
+          <div class="process-card"><div class="step-no">02</div><div class="process-icon">⌘</div><h3>DECIDE</h3><p>Arduino averages readings and compares the result with calibrated thresholds.</p><span class="chip">PROCESSING</span></div>
+          <div class="process-arrow">→</div>
+          <div class="process-card"><div class="step-no">03</div><div class="process-icon">⚡</div><h3>ACT</h3><p>Alarm indicators activate; a relay-controlled low-voltage fan can run in the model.</p><span class="chip">OUTPUTS</span></div>
+        </div>
+        <div class="note">The model is an educational alert aid, not a certified LPG safety device.</div>
+        <div class="slide-footer"><span>INTRODUCTION</span><span>03 / 12</span></div>
+      </article>
+
+      <article class="slide" data-title="System Components" data-section="Device Information">
+        <div class="section-kicker">02 / DEVICE INFORMATION</div>
+        <h2>What makes up the <em>system?</em></h2>
+        <div class="component-grid">
+          <div class="component"><span class="component-icon">◉</span><div><h3>MQ-6 sensor module</h3><p>Gas-sensing input; analogue output connected to A0.</p></div></div>
+          <div class="component"><span class="component-icon">▦</span><div><h3>Arduino Uno</h3><p>Reads the sensor and runs the decision logic.</p></div></div>
+          <div class="component"><span class="component-icon">♫</span><div><h3>Buzzer + LEDs</h3><p>Audible alarm and visual status indicators.</p></div></div>
+          <div class="component"><span class="component-icon">▤</span><div><h3>16×2 I²C LCD</h3><p>Optional display for gas reading and system status.</p></div></div>
+          <div class="component"><span class="component-icon">⟳</span><div><h3>Relay + 5V fan</h3><p>Relay switches the separate low-voltage fan supply.</p></div></div>
+          <div class="component"><span class="component-icon">⎓</span><div><h3>Power + wiring</h3><p>5V supply, breadboard and jumper wires.</p></div></div>
+        </div>
+        <div class="slide-footer"><span>DEVICE INFORMATION</span><span>04 / 12</span></div>
+      </article>
+
+      <article class="slide" data-title="Connections" data-section="Device Information">
+        <div class="section-kicker">02 / DEVICE INFORMATION</div>
+        <h2>Connection <em>overview.</em></h2>
+        <p class="lead">Use this as the presentation pin map. Confirm it against the final physical build before presenting.</p>
+        <div class="table-wrap">
+          <table><thead><tr><th>Component</th><th>Connection</th><th>Purpose</th></tr></thead><tbody>
+            <tr><td>MQ-6 VCC / GND</td><td>5V / GND</td><td>Sensor module power</td></tr>
+            <tr><td>MQ-6 AO</td><td>A0</td><td>Analogue gas reading</td></tr>
+            <tr><td>Relay IN</td><td>D7</td><td>Fan switching control</td></tr>
+            <tr><td>Buzzer +</td><td>D8</td><td>Audible warning</td></tr>
+            <tr><td>Red LED</td><td>D9 via 220Ω</td><td>Alarm status</td></tr>
+            <tr><td>Green LED</td><td>D10 via 220Ω</td><td>Normal status</td></tr>
+            <tr><td>I²C LCD (optional)</td><td>SDA / SCL</td><td>Reading and status display</td></tr>
+          </tbody></table>
+        </div>
+        <div class="note">Important: do not power a fan directly from an Arduino I/O pin. Use a suitable relay or driver and a separate fan supply. Keep the project low-voltage; never connect mains wiring.</div>
+        <div class="slide-footer"><span>DEVICE INFORMATION</span><span>05 / 12</span></div>
+      </article>
+
+      <article class="slide" data-title="How the Code Decides" data-section="Device Information">
+        <div class="section-kicker">02 / DEVICE INFORMATION</div>
+        <h2>How the code <em>decides.</em></h2>
+        <div class="logic-layout">
+          <div class="logic-steps">
+            <div><b>1</b><span><strong>Warm-up</strong><small>Allow the sensor to stabilize after power-on.</small></span></div>
+            <div><b>2</b><span><strong>Sample</strong><small>Take 10 analogue readings from A0.</small></span></div>
+            <div><b>3</b><span><strong>Average</strong><small>Calculate the mean to smooth short fluctuations.</small></span></div>
+            <div><b>4</b><span><strong>Compare</strong><small>Turn alarm on at/above ON_AT; clear it at/below OFF_AT.</small></span></div>
+            <div><b>5</b><span><strong>Respond</strong><small>Update buzzer, LEDs, fan control and optional LCD.</small></span></div>
+          </div>
+          <div class="code-card"><div class="code-head"><span>DECISION LOGIC</span><span class="live-dot">● MODEL</span></div>
+            <pre><code>if (gas >= ON_AT) {
+  alarm = true;
+}
+
+if (gas <= OFF_AT) {
+  alarm = false;
+}
+
+digitalWrite(RED, alarm);
+digitalWrite(GREEN, !alarm);
+digitalWrite(FAN, alarm);</code></pre>
+            <p>Two thresholds create <b>hysteresis</b>, reducing rapid ON/OFF switching near one boundary.</p>
+          </div>
+        </div>
+        <div class="slide-footer"><span>DEVICE INFORMATION</span><span>06 / 12</span></div>
+      </article>
+
+      <article class="slide" data-title="Calibration and Testing" data-section="Device Information">
+        <div class="section-kicker">02 / DEVICE INFORMATION</div>
+        <h2>Calibration before <em>claims.</em></h2>
+        <div class="split">
+          <div>
+            <p class="lead">The threshold values must be tuned to the actual sensor and environment, not copied blindly.</p>
+            <ol class="number-list">
+              <li>Power the sensor and allow the specified warm-up/stabilization.</li>
+              <li>Record its steady clean-air baseline.</li>
+              <li>Choose an ON threshold above baseline and an OFF threshold below ON.</li>
+              <li>Test repeatably in a controlled, safe demonstration setup.</li>
+            </ol>
+          </div>
+          <div class="calibration-card">
+            <div class="cal-label">EXAMPLE STARTER VALUES · NOT UNIVERSAL</div>
+            <div class="threshold"><span>ON_AT</span><strong>450</strong></div>
+            <div class="threshold"><span>OFF_AT</span><strong>350</strong></div>
+            <div class="threshold-bar"><i></i></div>
+            <p>Replace these with values established from your own clean-air baseline and tests.</p>
+          </div>
+        </div>
+        <div class="note warning-note">Safety: do not test with an open flame or a real LPG leak. Follow the project brief's supervised vapour-test guidance. This prototype is not a substitute for a certified detector.</div>
+        <div class="slide-footer"><span>DEVICE INFORMATION</span><span>07 / 12</span></div>
+      </article>
+
+      <article class="slide" data-title="Scientific Principles" data-section="Main Technology">
+        <div class="section-kicker">03 / MAIN TECHNOLOGY</div>
+        <h2>The science behind <em>detection.</em></h2>
+        <div class="science-grid">
+          <div class="science-card"><span>01</span><h3>Gas sensing</h3><p>The MQ-6 is a heated metal-oxide semiconductor sensor. Exposure to target gases changes its electrical resistance.</p></div>
+          <div class="science-card"><span>02</span><h3>Analogue measurement</h3><p>The module converts the sensor response into an analogue voltage that the Arduino reads through its ADC.</p></div>
+          <div class="science-card"><span>03</span><h3>Threshold logic</h3><p>The program compares the measured value with calibrated limits to decide whether to activate an alert.</p></div>
+          <div class="science-card"><span>04</span><h3>Feedback and response</h3><p>LEDs and the buzzer communicate the system state; the relay can switch the model's low-voltage fan.</p></div>
+        </div>
+        <div class="note">The raw analogue reading is not automatically a calibrated LPG concentration in ppm. Accurate concentration measurement requires appropriate calibration and sensor-characteristic data.</div>
+        <div class="slide-footer"><span>MAIN TECHNOLOGY</span><span>08 / 12</span></div>
+      </article>
+
+      <article class="slide" data-title="Demonstration and Results" data-section="Main Technology">
+        <div class="section-kicker">03 / MAIN TECHNOLOGY</div>
+        <h2>How we will <em>prove it works.</em></h2>
+        <div class="demo-grid">
+          <div class="demo-panel"><div class="demo-number">01</div><h3>Baseline</h3><p>Record the stable sensor reading in clean air.</p></div>
+          <div class="demo-panel"><div class="demo-number">02</div><h3>Trigger</h3><p>Use the supervised, safe vapour test described in the project brief.</p></div>
+          <div class="demo-panel"><div class="demo-number">03</div><h3>Recovery</h3><p>Move the source away and check that the alarm clears below OFF_AT.</p></div>
+          <div class="demo-panel"><div class="demo-number">04</div><h3>Repeatability</h3><p>Run 20 trials and record successful triggers and failures.</p></div>
+        </div>
+        <div class="results-placeholder"><strong>ADD YOUR REAL RESULTS HERE</strong><span>Baseline: ______ · ON threshold: ______ · OFF threshold: ______</span><span>Successful tests: ____ / 20 · Notes: ____________________</span></div>
+        <div class="slide-footer"><span>MAIN TECHNOLOGY</span><span>09 / 12</span></div>
+      </article>
+
+      <article class="slide" data-title="Future Improvements" data-section="Future Improvements">
+        <div class="section-kicker">04 / FUTURE IMPROVEMENTS</div>
+        <h2>From a model to a <em>smarter system.</em></h2>
+        <div class="upgrade-list">
+          <div><b>01</b><span><strong>Phone notifications</strong><small>Use an ESP32 with a network service to send an alert when the alarm activates.</small></span><label>CONNECTIVITY</label></div>
+          <div><b>02</b><span><strong>Data logging</strong><small>Store sensor readings over time to study trends and system response.</small></span><label>MONITORING</label></div>
+          <div><b>03</b><span><strong>Improved calibration</strong><small>Characterize the sensor under controlled conditions and document its limitations.</small></span><label>ACCURACY</label></div>
+          <div><b>04</b><span><strong>Power and enclosure design</strong><small>Develop a safer, more reliable enclosure and power arrangement for a demonstration unit.</small></span><label>ENGINEERING</label></div>
+        </div>
+        <div class="slide-footer"><span>FUTURE IMPROVEMENTS</span><span>10 / 12</span></div>
+      </article>
+
+      <article class="slide" data-title="Limitations and Safety" data-section="Future Improvements">
+        <div class="section-kicker">04 / FUTURE IMPROVEMENTS</div>
+        <h2>What this prototype <em>cannot claim.</em></h2>
+        <div class="split">
+          <div><h3 class="subheading">Current limitations</h3><ul class="clean-list">
+            <li>Sensor readings vary with conditions and require warm-up and calibration.</li>
+            <li>Analogue values alone do not prove an exact gas concentration.</li>
+            <li>A classroom prototype is not certified for real household protection.</li>
+            <li>Fan operation does not make an unsafe environment safe.</li>
+          </ul></div>
+          <div class="safety-panel"><div class="shield">✓</div><h3>Responsible demonstration</h3><p>Keep the model low-voltage, test only under teacher supervision, and never create or simulate a real LPG leak.</p><p><b>Our claim:</b> this project demonstrates a sensor-based warning concept.</p></div>
+        </div>
+        <div class="slide-footer"><span>FUTURE IMPROVEMENTS</span><span>11 / 12</span></div>
+      </article>
+
+      <article class="slide closing-slide" data-title="Thank You" data-section="Conclusion">
+        <div class="closing-mark">T3</div>
+        <div class="section-kicker">TEAM 3 · GAS LEAKAGE DETECTOR</div>
+        <h2>Thank <em>you.</em></h2>
+        <p class="lead">Questions and discussion</p>
+        <div class="team-list"><span>Birasat Subedi · Captain</span><span>Sachin Nyaupane</span><span>Saugat Lamichhane</span><span>Prabhat Sharma</span><span>Ameliya Bohora</span></div>
+        <div class="slide-footer"><span>NEXTGEN STEM · REVA × NIST</span><span>12 / 12</span></div>
+      </article>
+    </section>
+
+    <footer class="controls">
+      <button class="control-btn" id="prev" aria-label="Previous slide">← <span>Previous</span></button>
+      <div class="control-center"><span id="slide-count">01 / 12</span><div class="progress-track"><div id="progress"></div></div><button class="overview-btn" id="overview-btn">Slides ▦</button></div>
+      <div class="right-controls"><button class="control-btn" id="notes-btn">Notes <span>N</span></button><button class="control-btn" id="fullscreen-btn">⛶ <span>Full screen</span></button><button class="control-btn next-btn" id="next">Next →</button></div>
+    </footer>
+
+    <aside class="overview" id="overview" aria-hidden="true"><div class="overview-head"><h2>Slide overview</h2><button id="close-overview" aria-label="Close overview">✕</button></div><div class="overview-list" id="overview-list"></div></aside>
+    <aside class="notes-panel" id="notes-panel"><b>Presenter reminder</b><p id="notes-text">Explain the problem in plain language. Do not claim this prototype is a certified safety device.</p></aside>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
